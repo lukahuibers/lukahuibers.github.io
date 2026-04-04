@@ -478,7 +478,8 @@
 
         function randomDecrease() {
             var currentNumber = document.getElementById('current-number').innerHTML;
-            var newNumber = Math.round((Math.floor(Math.random() * currentNumber) + Math.round(Math.random() * currentNumber))/2);
+            //var newNumber = Math.round((Math.floor(Math.random() * currentNumber) + Math.round(Math.random() * currentNumber))/2);
+            var newNumber = Math.floor(Math.random() * currentNumber);
             document.getElementById('previous-numbers').innerHTML += ` ${newNumber}`;
             document.getElementById('current-number').innerHTML = newNumber;
             if (newNumber == 0) {
