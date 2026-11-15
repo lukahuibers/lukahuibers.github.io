@@ -181,8 +181,6 @@ main {
     &.small {
         height: 28px;
         font-size: var(--std-font-size);
-        /* width: 104px; */
-        /* min-width: 90px; */
         padding: 0px 5px;
     };
     /* Exit buttons (X) */
@@ -220,7 +218,7 @@ main {
 
 .button-text > svg {
     height: 15px;
-    fill: var(--color-primary);
+    /* fill: var(--color-primary); */
 }
 
 /*==============================================================*/

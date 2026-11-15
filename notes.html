@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="./static/styles/notes.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="./static/js/notes.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <i class="fa-solid fa-note-sticky"></i>
+            <p>Notes</p>
+        </div>
+        <div class="header-right">
+            <i class="fa-regular fa-circle-user"></i>
+        </div>
+    </header>
+    <main>
+        <div class="left-container">
+            <div class="buttons">
+                <i class="fa-solid fa-chevron-left" id="collapse-button"></i>
+                <i class="fa-solid fa-list" id="grid-button"></i>
+            </div>
+            <div class="notes-list grid">
+                <div class="notes-list-el">
+                    <h1>Example Note</h1>
+                    <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                </div>
+                <div class="notes-list-el">
+                    <h1>Example Note With VERY Long Name</h1>
+                    <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                </div>
+                <div class="notes-list-el">
+                    <h1>Example Note</h1>
+                    <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                </div>
+                <div class="group" data-group-name="Group name">
+                    <h1>Group name</h1>
+                    <div class="notes-list-el">
+                        <h1>Example Note</h1>
+                        <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                    </div>
+                    <div class="notes-list-el">
+                        <h1>Example Note</h1>
+                        <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                    </div>
+                    <div class="notes-list-el">
+                        <h1>Example Note</h1>
+                        <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                    </div>
+                </div>
+                <div class="notes-list-el">
+                    <h1>Example Note</h1>
+                    <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                </div>
+                <div class="notes-list-el">
+                    <h1>Example Note</h1>
+                    <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                </div>
+                <div class="notes-list-el">
+                    <h1>Example Note</h1>
+                    <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                </div>
+                <div class="notes-list-el">
+                    <h1>Example Note</h1>
+                    <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                </div>
+                <div class="notes-list-el">
+                    <h1>Example Note</h1>
+                    <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                </div>
+                <div class="notes-list-el">
+                    <h1>Example Note</h1>
+                    <div><span>Text in the note, but only a certain amount because the rest is cropped with dot dot dot and stuff and stuff</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="note-wrapper">
+            <div class="note">
+                <div class="note-topbar">
+                    <i class="fa-solid fa-expand" id="note-maximise"></i>
+                    <i class="fa-solid fa-xmark" id="note-close"></i>
+                </div>
+
+                <div class="note-body">
+                    <h1 class="note-title" contenteditable="plaintext-only" data-placeholder="Title..." data-maxlength="20"></h1>
+                    <div class="note-text">
+                        <p contenteditable="plaintext-only" class="note-text-line" data-placeholder="Text..."></p>
+                    </div>
+                </div>
+
+                <div class="note-bottombar">
+                    <div class="note-buttons">
+                        <i class="fa-solid fa-square-check" title="Add checkbox to current line" id="checkbox-btn"></i>
+                        <i class="fa-solid fa-indent" title="Indent checkbox line" id="checkbox-indent"></i>
+                        
+                        <div></div>
+                        
+                        <i class="fa-regular fa-eye-slash" title="Hide text preview"></i>
+                        <i class="fa-solid fa-palette" title="Choose colour"></i>
+                        <i class="fa-solid fa-thumbtack disabled" title="Pin to top"></i>
+                        <i class="fa-solid fa-object-group" title="Add to group"></i>
+                        
+                        <div></div>
+
+                        <i class="fa-solid fa-copy" title="Duplicate note"></i>
+                        <i class="fa-solid fa-arrow-left disabled" title="Go back"></i>
+                        <i class="fa-solid fa-arrow-right disabled" title="Revert changes"></i>
+                        <i class="fa-solid fa-trash" title="Delete note"></i>
+                    </div>
+                    <button class="save-button">Save</button>
+                </div>
+            </div>
+        </div>
+        <div class="alert-window">
+            <div class="alert-window-box">
+                <h1 class="alert-window-title">Are you sure you want to delete this note?</h1>
+                <p class="alert-window-text">Your latest changes are not saved. Closing the note without saving will discard your latest changes.</p>
+                <div class="alert-window-buttons">
+                    <button class="alert-window-btn1">Close</button>
+                    <button class="alert-window-btn2">Save</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

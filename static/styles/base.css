@@ -1,0 +1,43 @@
+.header-buttons {
+    display: flex;
+    gap: 1px;
+    z-index: 1;
+    margin: 1px 0;
+}
+
+.header-btn {
+    font-family: 'Lucida Console', Courier, monospace;
+    color: var(--color-text);
+    position: relative;
+    height: 28px;
+    padding: 2px 5px;
+    padding-left: 20px;
+    box-sizing: border-box;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: var(--std-font-size);
+    outline: 2px solid var(--color-outline);
+    border: 4px outset var(--color-secondary-hl);
+    background-color: var(--color-secondary);
+    &:hover {
+        border-style: solid;
+    }
+    &.selected {
+        border-style: inset;
+    }
+    &::before {
+        content: '';
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 20px;
+        height: 15px;
+        background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="%2356876D"><path d="M160-290h560v-380H160v380Zm0 80q-33 0-56.5-23.5T80-290v-380q0-33 23.5-56.5T160-750h560q33 0 56.5 23.5T800-670v90h20q25 0 42.5 17.5T880-520v80q0 26-17.5 43T820-380h-20v90q0 33-23.5 56.5T720-210H160Z"/></svg>');
+        background-repeat: no-repeat;
+        background-position: 2px 2px;
+    }
+    &.selected::before {
+        background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="%2356876D"><path d="M160-210q-33 0-56.5-23.5T80-290v-380q0-33 23.5-56.5T160-750h560q33 0 56.5 23.5T800-670v90h20q25 0 42.5 17.5T880-520v80q0 26-17.5 43T820-380h-20v90q0 33-23.5 56.5T720-210H160Z"/></svg>');
+    }
+}
