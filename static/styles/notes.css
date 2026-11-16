@@ -139,13 +139,13 @@ main {
 }
 
 .notes-list {
-    min-height: calc(100% - 45px);
+    /* min-height: calc(100% - 45px); */
     max-height: calc(100% - 45px);
     overflow-x: hidden;
     overflow-y: auto;
     padding: calc(var(--notes-list-padding) * var(--collapse-mult));
     box-sizing: border-box;
-    box-shadow: inset calc(-1 * var(--note-gap)) 5px 5px #0000007f;
+    /* box-shadow: inset calc(-1 * var(--note-gap)) 5px 5px #0000007f; */
     display: grid;
     grid-template-columns: calc(calc(var(--note-gap) + calc(2 * var(--note-width))) * var(--collapse-mult));
     gap: calc(var(--note-gap) * var(--collapse-mult));
@@ -178,7 +178,12 @@ main {
         border-radius: var(--note-border-radius);
         background-color: var(--col-note);
         cursor: pointer;
-        transition: all 0.5s;
+        transition: height 0.5s, width 0.5s, padding 0.5s, border-color 0.2s, filter 0.2s;
+        border: var(--border-empty);
+        &.selected {
+            filter: brightness(1.25);
+            border: var(--border);
+        }
         > h1 {
             font-size: calc(var(--fsize-xl) * var(--collapse-mult));
             margin: 0 0 5px 0;
@@ -469,6 +474,35 @@ main {
 }
 .note-bottombar.shadow {
     box-shadow: 0 -2px 2px rgba(0, 0, 0, 0.25);
+}
+
+.group-btn {
+    position: relative;
+    .group-btn-menu {
+        display: none;
+        position: absolute;
+        left: 0;
+        bottom: 35px;
+        width: 150px;
+        height: 150px;
+        background-color: inherit;
+        font-family: arial, Helvetica, sans-serif;
+        font-weight: normal;
+        text-align: left;
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px;
+        box-sizing: border-box;
+        border-radius: 10px;
+        cursor: default;
+        border: var(--border);
+        > a {
+            cursor: pointer;
+        }
+        &.open {
+            display: flex;
+        }
+    }
 }
 
 .note-title:empty:not(:focus):before,

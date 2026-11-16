@@ -1,14 +1,8 @@
 $(document).ready(function(){
     
-    var selectedNote;
 
-    $('.notes-list-el').on('click', function(){
-        if (selectedNote) {
-            selectedNote.removeClass('selected');
-        }
-        selectedNote = $(this);
-        selectedNote.addClass('selected');
-    });
+    $('.notes-list-el').on('click', selectNote);
+    $('.notes-list-el:lt(1)').each(selectNote);
 
     /* ==================== */
     /*   Note list top bar  */
@@ -155,9 +149,35 @@ $(document).ready(function(){
         setTimeout(function(){
             $('.note-wrapper').removeClass('open-new-note');
             $('.note-title').empty();
-            $('.note-text').empty().append($(getTextLine()).on('keydown', noteTextLineInput));
+            $('.note-text').empty().append($(TEXT_LINE).on('keydown', noteTextLineInput));
             closingNote = false;
         }, 200);
+    });
+
+    // Open group menu
+    $('#group-btn').on('click', function(event){
+        if ($('.group-btn-menu').hasClass('open') && event.target.classList.contains('group-btn')) {
+            $('.group-btn-menu').removeClass('open');
+            event.preventDefault();
+            return;
+        }
+        const groupMenu = $('.group-btn-menu');
+        groupMenu.empty();
+        $('.notes-list').children('.group').each(function(i, el){
+            const groupName = el.dataset.groupName;
+            console.log(groupName);
+            const groupNameButton = $('<a>' + groupName + '</a>').appendTo(groupMenu);
+        });
+        $('.group-btn-menu').addClass('open');
+        event.preventDefault();
+    });
+    $(document).on('click', function(event){
+        if (!event.target.classList.contains('group-btn') && 
+            !event.target.classList.contains('group-btn-menu')) {
+                $('.group-btn-menu').removeClass('open');
+                event.preventDefault();
+                return;
+            }
     });
 
     /* ==================== */
@@ -260,21 +280,16 @@ function noteLineEditable(lineQuery) {
     return $();
 }
 
-function getTextLine() {
-    return '<p contenteditable="plaintext-only" class="note-text-line" data-placeholder="Text..."></p>';
-}
-
-function getCheckboxLine() {
-    return `<div class="note-checkbox-line">
-                <i class="fa-solid fa-grip-lines checkbox-move"></i>
-                <i class="fa-regular fa-square checkbox-square"></i>
-                <p contenteditable="plaintext-only" class="note-checkbox-text-line" data-placeholder="Text..."></p>
-            </div>`;
-}
+const TEXT_LINE = '<p contenteditable="plaintext-only" class="note-text-line" data-placeholder="Text..."></p>';
+const CHECKBOX_LINE = `<div class="note-checkbox-line">
+        <i class="fa-solid fa-grip-lines checkbox-move"></i>
+        <i class="fa-regular fa-square checkbox-square"></i>
+        <p contenteditable="plaintext-only" class="note-checkbox-text-line" data-placeholder="Text..."></p>
+    </div>`;
 
 function noteLineNewLine(lineQuery) {
-    if (noteLineIsTextLine(lineQuery)) return getTextLine(); 
-    else if (noteLineIsCheckbox(lineQuery)) return getCheckboxLine();
+    if (noteLineIsTextLine(lineQuery)) return TEXT_LINE; 
+    else if (noteLineIsCheckbox(lineQuery)) return CHECKBOX_LINE;
     return '';
 }
 
@@ -317,8 +332,8 @@ function moveCheckbox(event) {
         .insertBefore(curCheckboxMoving);
 }
 
-var selectedNoteLine
-var selectedNoteLineOffset
+var selectedNoteLine = $();
+var selectedNoteLineOffset = 0;
 
 function noteLineSelection() {
     const sel = window.getSelection();
@@ -360,7 +375,7 @@ function toggleCheckbox(lineQuery) {
     if (curCheckboxMoving) return;
     const text = noteLineEditable(lineQuery).text();
     if (noteLineIsTextLine(lineQuery)) {
-        const newLine = $(getCheckboxLine()).insertAfter(lineQuery).on('keydown', noteTextLineInput);
+        const newLine = $(CHECKBOX_LINE).insertAfter(lineQuery).on('keydown', noteTextLineInput);
         noteLineEditable(newLine).text(text);
         newLine.on('click', checkboxLineFocus);
         newLine.children('.checkbox-move').on('mousedown', moveCheckbox);
@@ -369,7 +384,7 @@ function toggleCheckbox(lineQuery) {
         return newLine;
     }
     else if (noteLineIsCheckbox(lineQuery)) {
-        const newLine = $(getTextLine()).insertAfter(lineQuery).on('keydown', noteTextLineInput);
+        const newLine = $(TEXT_LINE).insertAfter(lineQuery).on('keydown', noteTextLineInput);
         noteLineEditable(newLine).text(text);
         lineQuery.remove();
         return newLine;
@@ -405,7 +420,14 @@ function closeAlertWindow() {
     alertWindow.removeClass('open');
 }
 
-function noteAddToGroup(groupName) {
-    const group = $('notes-list').find('.group[data-group-name=' + groupName + ']');
-    $(this).detach().appendTo(group);
+var selectedNote = $();
+
+function selectNote() {
+    if (selectedNote) {
+        selectedNote.removeClass('selected');
+    }
+    selectedNote = $(this);
+    selectedNote.addClass('selected');
+    $('.note-title').text(selectedNote.children('h1').text());
 }
+
