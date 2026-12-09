@@ -47,16 +47,17 @@ p, ol, li {
     }
 }
 
-ol {
-    margin-left: 10px;
-}
-
 li {
-    list-style: decimal;
+    list-style: inside;
 }
 
-a.rect:not(.coloured):hover > h1, p > a:hover {
+a.rect:not(.coloured):hover > h1, p > a:hover, li > a:hover {
     color: var(--col-tx-hov);
+}
+
+i {
+    margin-right: 5px;
+    font-size: 16px;
 }
 
 body {
@@ -118,15 +119,6 @@ body {
     &.f2 {
         flex: 2;
     }
-    &.project > .content {
-        max-height: 400px;
-        overflow-y: hidden;
-        > h1 {
-            font-size: 24px;
-            border-bottom: 5px solid var(--col-fg);
-            margin-bottom: 10px;
-        }
-    }
 }
 
 .border {
@@ -149,6 +141,98 @@ body {
         border: var(--border-width) solid var(--col-fg);
         border-radius: var(--border-radius);
         box-sizing: border-box;
+    }
+}
+
+.project {
+    transition: opacity 0.2s;
+    &.expanded {
+        opacity: 0.95;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: calc(100% - calc(2 * var(--border-width-with-pad)));
+        z-index: 10;
+        .button-close {
+            display: block;
+        }
+        > .button-more {
+            display: none;
+        }
+        > .content {
+            max-height: none;
+            overflow-y: visible;
+        }
+    }
+    > .content {
+        max-height: 400px;
+        overflow-y: hidden;
+        > .topbar {
+            margin-bottom: 10px;
+            > h1 {
+                font-size: 24px;
+            }
+            > .bar {
+                margin-top: 5px;
+                position: relative;
+                height: 9px;
+                filter: var(--filter);
+                background-color: var(--col-bg);
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 2px;
+                    left: 2px;
+                    width: calc(100% - 2px);
+                    height: 5px;
+                    border-radius: 5px;
+                    background-color: var(--col-fg);
+                }
+            }
+        }
+    }
+}
+
+.button-more {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    border-radius: 5px;
+    background-color: var(--col-fg);
+    font-family: 'Fira Sans', sans-serif;
+    font-weight: 500;
+    line-height: 50px;
+    text-align: center;
+    cursor: pointer;
+    filter: var(--filter-tx);
+}
+
+.button-close {
+    display: none;
+    position: relative;
+    height: 49px;
+    width: 44px;
+    background-color: var(--col-bg);
+    float: right;
+    filter: var(--filter-tx);
+    z-index: 1;
+    cursor: pointer;
+    &::before {
+        content: "X";
+        position: absolute;
+        top: 7px;
+        left: 2px;
+        height: 40px;
+        width: 40px;
+        border-radius: 5px;
+        background-color: var(--col-fg);
+        line-height: 40px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 24px;
+        color: var(--col-bg);
     }
 }
 
